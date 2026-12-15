@@ -1,8 +1,8 @@
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
 
-const CrudTodoDetailPage = async ({ params }: { params: { id: string } }) => {
-  const id = Number(params.id)
+const CrudTodoDetailPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const id = Number((await params).id)
   const todo = await prisma.todo.findUnique({
     where: {
       id,

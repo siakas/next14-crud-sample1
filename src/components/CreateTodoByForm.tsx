@@ -1,17 +1,18 @@
 'use client'
 
 import { SubmitButton } from '@/components/SubmitButton'
-import { createTodo } from '@/lib/actions'
-import { useFormState, useFormStatus } from 'react-dom'
+import { type CreateTodoState, createTodo } from '@/lib/actions'
+import { useActionState } from 'react'
+import { useFormStatus } from 'react-dom'
 
-const initialState = {
+const initialState: CreateTodoState = {
   errors: {},
   message: '',
 }
 
 export const CreateTodoByForm = () => {
   const { pending } = useFormStatus()
-  const [state, formAction] = useFormState(createTodo, initialState)
+  const [state, formAction] = useActionState(createTodo, initialState)
 
   return (
     <form action={formAction}>

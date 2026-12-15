@@ -2,8 +2,8 @@ import { updateTodo } from '@/lib/actions'
 import prisma from '@/lib/prisma'
 import Link from 'next/link'
 
-const CrudTodoEditPage = async ({ params }: { params: { id: string } }) => {
-  const id = Number(params.id)
+const CrudTodoEditPage = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const id = Number((await params).id)
   const updateTodoWithId = updateTodo.bind(null, id)
   const todo = await prisma.todo.findUnique({
     where: {

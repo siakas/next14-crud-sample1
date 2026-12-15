@@ -60,8 +60,16 @@ export const deleteTodoByForm = async (data: FormData) => {
   revalidatePath('/dh-todos')
 }
 
+export type CreateTodoState = {
+  errors?: { name?: string[] }
+  message?: string
+}
+
 // 最終的な CRUD 画面で利用する Todo 追加メソッド
-export const createTodo = async (prevState: any, data: FormData) => {
+export const createTodo = async (
+  prevState: CreateTodoState,
+  data: FormData,
+): Promise<CreateTodoState> => {
   const name = data.get('name') as string
 
   const validatedFields = schema.safeParse({
